@@ -1,0 +1,185 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cartão para o Jerry</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* Layout: um terminal "rodando" o presente no topo e, abaixo, um número de peito de corrida com a mensagem. Uma coluna, centrada, legível no celular. */
+  :root {
+    --pine: #0e2a25;
+    --pine-2: #15382f;
+    --mint: #a6e8c8;
+    --cream: #f6f0e2;
+    --ink: #20201c;
+    --red: #d3302b;
+    --gold: #f2c14e;
+    --display: "Space Grotesk", "Trebuchet MS", Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 50% -10%, var(--pine-2), var(--pine) 60%);
+    color: var(--cream);
+    font-family: var(--display);
+    padding-block: 28px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  main { position: relative; z-index: 1; width: min(100%, 560px); margin: 0 auto; display: grid; gap: 22px; }
+
+  .term {
+    background: #081a17; border: 1px solid rgba(166,232,200,.22); border-radius: 12px;
+    font-family: var(--mono); font-size: 13px; line-height: 1.65; color: var(--mint);
+    padding: 14px 16px 16px; min-height: 176px;
+  }
+  .term-bar { display: flex; gap: 6px; margin-bottom: 10px; }
+  .term-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(166,232,200,.28); }
+  .term pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: inherit; }
+  .term .dim { color: rgba(166,232,200,.55); }
+  .term .ok { color: var(--gold); }
+  .caret { display: inline-block; width: .55em; height: 1.05em; background: var(--mint); vertical-align: -.17em; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .track { height: 8px; border-radius: 99px; background: rgba(166,232,200,.14); margin-top: 10px; overflow: hidden; }
+  .track b { display: block; height: 100%; width: 100%; background: var(--gold); border-radius: 99px; transform-origin: left; }
+
+  .bib {
+    position: relative; background: var(--cream); color: var(--ink);
+    border-radius: 14px; padding: 26px 24px 24px;
+    box-shadow: 0 22px 50px rgba(0,0,0,.4);
+  }
+  .bib::before, .bib::after {
+    content: ""; position: absolute; top: 12px; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--pine); box-shadow: inset 0 0 0 3px #cfc7b2;
+  }
+  .bib::before { left: 14px; } .bib::after { right: 14px; }
+  .bib-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #6a6454; padding-top: 6px; }
+  .bib-top strong { color: var(--red); }
+  h1 { font-size: clamp(40px, 12vw, 64px); line-height: .95; letter-spacing: -.03em; margin: 14px 0 4px; text-wrap: balance; }
+  h1 span { color: var(--red); }
+  .lead { font-size: 17px; line-height: 1.5; margin: 14px 0 20px; max-width: 46ch; }
+  .rule { height: 2px; background: repeating-linear-gradient(90deg, var(--ink) 0 10px, transparent 10px 18px); opacity: .35; margin: 6px 0 16px; }
+  h2 { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px; color: #6a6454; font-weight: 600; }
+  .log { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; font-family: var(--mono); font-size: 13px; line-height: 1.45; }
+  .log li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; }
+  .log code { font-family: var(--mono); font-weight: 700; color: var(--red); }
+  .sign { margin-top: 22px; padding-top: 14px; border-top: 2px solid var(--ink); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 15px; }
+  .sign small { font-family: var(--mono); font-size: 11px; color: #6a6454; max-width: 30ch; line-height: 1.45; }
+
+  button {
+    font: 700 14px var(--display); letter-spacing: .02em; cursor: pointer;
+    border: 0; border-radius: 99px; padding: 13px 22px; color: #3a2606;
+    background: linear-gradient(180deg, #f8d572, var(--gold)); box-shadow: 0 4px 0 #b88a1f; justify-self: center;
+  }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 #b88a1f; }
+  button:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+  @page { size: A4; margin: 16mm; }
+  @media print {
+    :root { color-scheme: light; background: #fff; }
+    body { background: #fff; padding: 0; min-height: 0; color: var(--ink); }
+    #snow, .term, #again { display: none !important; }
+    main { width: 100%; }
+    .bib { box-shadow: none; border: 2px solid var(--ink); background: #fff; padding: 14mm 12mm; break-inside: avoid; }
+    .bib::before, .bib::after { box-shadow: inset 0 0 0 3px #999; background: #fff; border: 1px solid #999; }
+    .lead { font-size: 18px; }
+    .log { font-size: 14px; gap: 12px; }
+  }
+</style>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <div class="term" aria-label="Terminal executando o presente">
+    <div class="term-bar"><i></i><i></i><i></i></div>
+    <pre id="out"></pre>
+    <div class="track" aria-hidden="true"><b id="bar" style="transform:scaleX(1)"></b></div>
+  </div>
+
+  <article class="bib">
+    <div class="bib-top"><span>Largada 18/12</span><span>Percurso <strong>5 km</strong> de boas festas</span></div>
+    <h1><span>Jerry!</span></h1>
+    <p class="lead">Você corre sem reclamar e resolve impressora travada sem nem piscar. Este ano, quem trabalhou foi o seu amigo anjo: montei este cartão só para você.</p>
+    <div class="rule"></div>
+    <h2>Notas da versão 2026.12</h2>
+    <ul class="log">
+      <li><code>feat</code><span>Mais um ano com pace melhor que o do servidor.</span></li>
+      <li><code>fix</code><span>Bug do cansaço corrigido com uma fatia de panetone.</span></li>
+      <li><code>chore</code><span>Atualizar para 2027 sem perder o histórico de corridas.</span></li>
+      <li><code>docs</code><span>"Já tentou desligar e ligar de novo?" continua valendo para tudo.</span></li>
+    </ul>
+    <div class="sign">
+      <span>Com carinho, seu amigo anjo</span>
+      <small>A identidade será revelada na hora da troca de presentes.</small>
+    </div>
+  </article>
+
+  <button id="again" type="button">Rodar de novo</button>
+</main>
+
+<script>
+(() => {
+  const out = document.getElementById('out'), bar = document.getElementById('bar');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lines = [
+    ['$ ./amigo-anjo.sh --para=Jerry', ''],
+    ['> compilando carinho...', 'ok'],
+    ['> correndo 5 km de boas festas...', 'run'],
+    ['> 0 erros, 0 warnings, 1 panetone', 'ok'],
+    ['> pronto. Entrega concluída!', 'ok']
+  ];
+  const finalHtml = lines.map(([t, k]) => k === 'ok' ? `<span class="ok">${t}</span>` : t).join('\n');
+  let token = 0;
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+  async function run() {
+    const my = ++token;
+    if (reduce) { out.innerHTML = finalHtml; bar.style.transform = 'scaleX(1)'; return; }
+    out.textContent = ''; bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)';
+    let html = '';
+    for (const [text, kind] of lines) {
+      let typed = '';
+      for (const ch of text) {
+        if (my !== token) return;
+        typed += ch;
+        out.innerHTML = html + (kind === 'ok' ? `<span class="ok">${typed}</span>` : typed) + '<span class="caret"></span>';
+        await sleep(kind === '' ? 28 : 16);
+      }
+      if (kind === 'run') {
+        bar.style.transition = 'transform 1.6s cubic-bezier(.4,.1,.3,1)'; bar.style.transform = 'scaleX(1)';
+        await sleep(1700);
+      } else await sleep(260);
+      html += (kind === 'ok' ? `<span class="ok">${text}</span>` : text) + '\n';
+    }
+    if (my === token) out.innerHTML = finalHtml + '<span class="caret"></span>';
+  }
+  out.innerHTML = finalHtml; // estado final já visível antes da animação
+  setTimeout(run, 400);
+  document.getElementById('again').addEventListener('click', run);
+
+  // Neve leve
+  const cv = document.getElementById('snow'), cx = cv.getContext('2d');
+  let w, h, flakes = [];
+  function size() { w = cv.width = innerWidth; h = cv.height = innerHeight;
+    flakes = Array.from({ length: Math.round(w / 18) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.2, v: 14 + Math.random() * 26, d: Math.random() * 6 })); }
+  size(); addEventListener('resize', size);
+  let last = 0;
+  function tick(t) {
+    const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+    cx.clearRect(0, 0, w, h); cx.fillStyle = 'rgba(246,240,226,.55)';
+    for (const f of flakes) {
+      f.y += f.v * dt; f.x += Math.sin(t / 1200 + f.d) * 8 * dt;
+      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+      cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  if (!reduce) requestAnimationFrame(tick);
+})();
+</script>
+
+</body></html>
